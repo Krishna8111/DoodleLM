@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Doodle</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: ['class', '[data-theme="dark"]'],
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Google Sans', 'Roboto', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              gemini: {
+                bg: '#131314', // Official Gemini Dark BG
+                surface: '#1E1F20', // Official Gemini Surface
+                surfaceHover: '#28292A',
+                primary: '#E3E3E3',
+                secondary: '#A8C7FA', // Google Blue
+                accent: '#444746',
+                input: '#28292A'
+              },
+              baniya: {
+                gold: '#FFD700',
+                green: '#10B981',
+                dark: '#0F172A'
+              }
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.3s ease-out forwards',
+              'slide-up': 'slideUp 0.4s cubic-bezier(0.2, 0, 0, 1) forwards',
+              'pulse-slow': 'pulse 3s infinite',
+              'shimmer': 'shimmer 2s linear infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '-1000px 0' },
+                '100%': { backgroundPosition: '1000px 0' }
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      :root {
+        --bg-app: #131314;
+        --text-primary: #E3E3E3;
+        --surface: #1E1F20;
+      }
+
+      body {
+        background-color: var(--bg-app);
+        color: var(--text-primary);
+        font-family: 'Google Sans', sans-serif;
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      
+      /* Official Gemini Scrollbar */
+      ::-webkit-scrollbar { width: 8px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #444746; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #5E5E5E; }
+
+      .gemini-gradient-text {
+        background: linear-gradient(90deg, #4285F4, #9B72CB, #D96570);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Clean Material Surface */
+      .material-surface {
+        background-color: var(--surface);
+        border-radius: 24px;
+        transition: background-color 0.2s;
+      }
+
+      .material-surface:hover {
+        background-color: #2D2E30;
+      }
+
+      /* Enhanced Message Bubbles */
+      .msg-user {
+        background-color: #28292A;
+        color: #E3E3E3;
+        border-radius: 24px 6px 24px 24px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        font-size: 0.95rem;
+        line-height: 1.6;
+        letter-spacing: 0.01em;
+      }
+      
+      .msg-ai {
+        background-color: #1E1F20; 
+        color: #E3E3E3;
+        border-radius: 6px 24px 24px 24px;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+      
+      /* Baniya Mode Styling - Premium Business Look */
+      body[data-baniya="true"] {
+        --bg-app: #0f120d; /* Very Dark Greenish Black */
+        --surface: #1a2218;
+      }
+      
+      body[data-baniya="true"] .msg-ai {
+         border: 1px solid #FFD700; /* Gold Border */
+         background: linear-gradient(135deg, #1a2218 0%, #0f120d 100%);
+         box-shadow: 0 4px 15px rgba(255, 215, 0, 0.1);
+      }
+      
+      body[data-baniya="true"] .msg-user {
+         background-color: #2C3E2D;
+         border: 1px solid rgba(16, 185, 129, 0.3);
+      }
+
+      [data-theme="light"] .msg-ai {
+         background-color: #F0F4F9;
+         color: #1F1F1F;
+      }
+
+      /* Light Mode */
+      [data-theme="light"] {
+        --bg-app: #FFFFFF;
+        --text-primary: #1F1F1F;
+        --surface: #F0F4F9;
+      }
+      [data-theme="light"] body { background-color: #FFFFFF; color: #1F1F1F; }
+      [data-theme="light"] .material-surface { background-color: #F0F4F9; }
+      [data-theme="light"] .material-surface:hover { background-color: #E1E5EA; }
+      [data-theme="light"] .msg-user { background-color: #E8EAED; color: #1F1F1F; }
+      
+      .thinking-shimmer {
+        background: linear-gradient(to right, #28292A 4%, #38393A 25%, #28292A 36%);
+        background-size: 1000px 100%;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-dom": "https://aistudiocdn.com/react-dom@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

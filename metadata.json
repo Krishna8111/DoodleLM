@@ -1,0 +1,8 @@
+{
+  "name": "NEXUS-7 AI",
+  "description": "The ultimate multiverse AI assistant. Features pre-think prediction, instant video generation, and deep reasoning collapse.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ]
+}
